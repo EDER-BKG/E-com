@@ -1,2 +1,2 @@
 # E-com
-Application web de commerce
+Application web de e-commerce
