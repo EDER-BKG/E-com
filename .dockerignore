@@ -1,0 +1,17 @@
+.git
+.env
+.env.*
+**/.env
+**/.env.*
+node_modules
+**/node_modules
+.next
+**/.next
+dist
+**/dist
+out
+**/out
+*.tsbuildinfo
+**/*.tsbuildinfo
+apps/api/uploads
+uploads

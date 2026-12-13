@@ -1,0 +1,37 @@
+{
+  "name": "laboutik",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.27.0",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "corepack pnpm --parallel --stream --filter @laboutik/web --filter @laboutik/api dev",
+    "dev:web": "corepack pnpm --filter @laboutik/web dev",
+    "dev:api": "corepack pnpm --filter @laboutik/api dev",
+    "build": "corepack pnpm --recursive --if-present build",
+    "typecheck": "corepack pnpm --recursive --if-present typecheck",
+    "db:generate": "corepack pnpm --filter @laboutik/api prisma:generate",
+    "db:migrate": "corepack pnpm --filter @laboutik/api db:migrate",
+    "db:seed": "corepack pnpm --filter @laboutik/api db:seed",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "argon2",
+      "esbuild"
+    ],
+    "overrides": {
+      "postcss": "^8.5.34",
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.8"
+    }
+  }
+}
