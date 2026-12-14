@@ -439,7 +439,7 @@ export default function AdminPage() {
 
     try {
       if (media.length === 0) {
-        throw new Error("Ajoutez au moins une image ou une vidéo.");
+        throw new Error("Aucun média n’est prêt. Attendez la fin du téléversement ou ajoutez une URL directe. Formats acceptés : JPG, PNG, WebP, MP4 et WebM.");
       }
       const payload = {
         name: draft.name.trim(),
@@ -761,7 +761,7 @@ export default function AdminPage() {
                 <div className="admin-media-heading">
                   <div>
                     <label>Médias du produit</label>
-                    <p>Téléversez un fichier ou ajoutez une URL directe d’image ou de vidéo.</p>
+                    <p>Choisissez une photo depuis votre téléphone ou ajoutez une URL. Formats acceptés : JPG, PNG et WebP (15 Mo max), MP4 et WebM (100 Mo max).</p>
                   </div>
                   <button
                     type="button"
@@ -804,7 +804,6 @@ export default function AdminPage() {
                           ),
                         }))}
                         placeholder="https://…"
-                        required
                       />
                       <input
                         aria-label={`Texte alternatif du média ${index + 1}`}
